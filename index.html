@@ -1,667 +1,469 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rafael Montero Fonseca — Ventas y software. Páginas web, aplicaciones, automatización, organización de clientes y procesos, contenido y traducción ES–EN. La Habana, trabajo remoto.">
-  <meta name="theme-color" content="#07111f">
-  <title>Rafael Montero Fonseca — Ventas + Software</title>
-  <style>
-    :root{
-      --bg:#07111f; --bg-2:#0a1729; --panel:rgba(255,255,255,.055); --panel-2:rgba(255,255,255,.085);
-      --line:rgba(255,255,255,.12); --text:#f4f7fb; --muted:#a9b8ca; --muted-2:#7f93aa;
-      --blue:#2f7bff; --blue-2:#38bdf8; --orange:#ff7a1a; --orange-2:#ffb020;
-      --green:#35d99a; --radius:22px; --shadow:0 24px 70px rgba(0,0,0,.38);
-      --max:1180px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0; font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      color:var(--text); background:
-        radial-gradient(900px 520px at 85% -10%, rgba(255,122,26,.20), transparent 62%),
-        radial-gradient(900px 620px at -10% 8%, rgba(47,123,255,.28), transparent 60%),
-        linear-gradient(180deg,#07111f 0%,#081426 46%,#050d18 100%);
-      line-height:1.6; overflow-x:hidden;
-    }
-    a{color:inherit; text-decoration:none}
-    button,input,select,textarea{font:inherit}
-    ::selection{background:var(--orange); color:#111}
-    .wrap{width:min(var(--max),calc(100% - 40px)); margin-inline:auto}
-    .skip{position:absolute; left:-999px; top:12px; background:#fff; color:#07111f; padding:10px 14px; border-radius:10px; z-index:100}
-    .skip:focus{left:12px}
-
-    /* Header */
-    header{
-      position:sticky; top:0; z-index:50; backdrop-filter:blur(18px);
-      background:rgba(7,17,31,.78); border-bottom:1px solid var(--line);
-    }
-    .nav{min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:24px}
-    .brand{display:flex; align-items:center; gap:12px; font-weight:850; letter-spacing:-.02em}
-    .mark{
-      width:42px; height:42px; border-radius:13px; display:grid; place-items:center; color:white; font-weight:950;
-      background:linear-gradient(135deg,var(--blue),var(--blue-2) 48%,var(--orange));
-      box-shadow:0 12px 30px rgba(47,123,255,.35);
-    }
-    .brand small{display:block; color:var(--muted); font-size:.72rem; font-weight:650; letter-spacing:.08em; text-transform:uppercase}
-    .links{display:flex; align-items:center; gap:28px; color:var(--muted); font-weight:650; font-size:.95rem}
-    .links a:hover,.links a:focus-visible{color:#fff}
-    .nav-cta{
-      padding:11px 18px; border-radius:999px; color:#16100a !important;
-      background:linear-gradient(135deg,var(--orange-2),var(--orange)); box-shadow:0 12px 28px rgba(255,122,26,.28);
-    }
-    .menu-btn{display:none; border:1px solid var(--line); background:var(--panel); color:#fff; border-radius:12px; padding:9px 13px; cursor:pointer}
-
-    /* Hero */
-    .hero{padding:88px 0 72px; position:relative}
-    .hero-grid{display:grid; grid-template-columns:1.08fr .92fr; gap:54px; align-items:center}
-    .eyebrow{
-      display:inline-flex; align-items:center; gap:9px; padding:8px 13px; border:1px solid rgba(56,189,248,.35);
-      background:rgba(47,123,255,.12); color:#bfe3ff; border-radius:999px; font-size:.86rem; font-weight:750;
-    }
-    .dot{width:9px; height:9px; border-radius:50%; background:var(--green); box-shadow:0 0 0 6px rgba(53,217,154,.14)}
-    h1{font-size:clamp(2.75rem,6.4vw,5.35rem); line-height:.98; letter-spacing:-.055em; margin:24px 0 22px}
-    h1 .grad{background:linear-gradient(92deg,#fff 8%,var(--blue-2) 48%,var(--orange-2) 92%); -webkit-background-clip:text; background-clip:text; color:transparent}
-    .lead{font-size:clamp(1.05rem,2vw,1.28rem); color:var(--muted); max-width:690px; margin:0}
-    .lead strong{color:#fff}
-    .actions{display:flex; flex-wrap:wrap; gap:14px; margin-top:34px}
-    .btn{
-      display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:15px 22px; border-radius:999px;
-      font-weight:850; border:1px solid transparent; transition:.22s ease; cursor:pointer;
-    }
-    .btn:hover{transform:translateY(-2px)}
-    .btn-primary{background:linear-gradient(135deg,var(--orange-2),var(--orange)); color:#1b1106; box-shadow:0 16px 34px rgba(255,122,26,.28)}
-    .btn-ghost{background:rgba(255,255,255,.06); border-color:var(--line); color:#fff}
-    .hero-meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:30px}
-    .chip{padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.045); color:var(--muted); font-size:.88rem; font-weight:650}
-
-    /* Marketplace-inspired showcase (original design, no third-party brand) */
-    .showcase{
-      position:relative; border:1px solid var(--line); border-radius:30px; padding:18px;
-      background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
-      box-shadow:var(--shadow); transform:rotate(1deg);
-    }
-    .showcase::before{
-      content:""; position:absolute; inset:-1px; border-radius:31px; padding:1px; pointer-events:none;
-      background:linear-gradient(135deg,rgba(56,189,248,.65),transparent 38%,rgba(255,122,26,.65));
-      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
-    }
-    .window-bar{display:flex; align-items:center; justify-content:space-between; padding:4px 4px 16px; color:var(--muted); font-size:.85rem; font-weight:700}
-    .window-dots{display:flex; gap:7px}.window-dots i{width:10px;height:10px;border-radius:50%;display:block}
-    .search-demo{
-      display:flex; align-items:center; gap:10px; background:#fff; color:#425466; border-radius:15px; padding:13px 15px;
-      font-weight:650; box-shadow:0 14px 34px rgba(0,0,0,.22);
-    }
-    .search-demo span{flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-    .search-demo b{background:linear-gradient(135deg,var(--orange-2),var(--orange)); color:#1b1106; padding:7px 12px; border-radius:10px}
-    .mini-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px}
-    .mini-card{border:1px solid var(--line); background:rgba(5,13,24,.58); border-radius:19px; padding:17px; min-height:138px}
-    .mini-card .icon{font-size:1.65rem; margin-bottom:10px}
-    .mini-card h3{margin:0 0 5px; font-size:1rem; letter-spacing:-.01em}
-    .mini-card p{margin:0; color:var(--muted); font-size:.88rem; line-height:1.45}
-    .price{color:var(--orange-2); font-weight:900; margin-top:10px}
-    .floating{
-      position:absolute; right:-18px; bottom:34px; background:#fff; color:#102033; border-radius:17px; padding:14px 16px;
-      box-shadow:0 22px 48px rgba(0,0,0,.35); font-weight:850; transform:rotate(-3deg);
-    }
-    .floating small{display:block; color:#68798d; font-weight:700}
-
-    section{padding:86px 0}
-    .section-head{max-width:760px; margin-bottom:38px}
-    .kicker{color:var(--orange-2); font-weight:900; letter-spacing:.13em; text-transform:uppercase; font-size:.78rem}
-    h2{font-size:clamp(2rem,4.4vw,3.35rem); line-height:1.06; letter-spacing:-.04em; margin:12px 0 14px}
-    .section-head p{color:var(--muted); font-size:1.07rem; margin:0}
-
-    .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; padding:0 0 18px}
-    .stat{border:1px solid var(--line); background:var(--panel); border-radius:20px; padding:22px}
-    .stat b{font-size:2rem; letter-spacing:-.04em; display:block}
-    .stat span{color:var(--muted); font-size:.92rem}
-
-    .grid{display:grid; gap:18px}
-    .services{grid-template-columns:repeat(3,1fr)}
-    .card{
-      border:1px solid var(--line); background:linear-gradient(160deg,var(--panel-2),rgba(255,255,255,.025));
-      border-radius:var(--radius); padding:27px; transition:.25s ease; position:relative; overflow:hidden;
-    }
-    .card::after{content:""; position:absolute; width:150px; height:150px; border-radius:50%; right:-70px; top:-70px; background:radial-gradient(circle,rgba(47,123,255,.28),transparent 68%)}
-    .card:hover{transform:translateY(-5px); border-color:rgba(56,189,248,.42); box-shadow:0 22px 48px rgba(0,0,0,.28)}
-    .card .icon{
-      width:52px; height:52px; display:grid; place-items:center; border-radius:16px; font-size:1.45rem; margin-bottom:19px;
-      background:linear-gradient(135deg,rgba(47,123,255,.28),rgba(255,122,26,.22)); border:1px solid var(--line);
-    }
-    .card h3{margin:0 0 10px; font-size:1.22rem; letter-spacing:-.02em}
-    .card p{margin:0; color:var(--muted)}
-    .card ul{margin:17px 0 0; padding:0; list-style:none; color:#d8e5f4; font-size:.94rem}
-    .card li{padding:5px 0 5px 24px; position:relative}
-    .card li::before{content:"✓"; position:absolute; left:0; color:var(--green); font-weight:950}
-
-    .filters{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 24px}
-    .filter{
-      border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--muted); padding:10px 16px;
-      border-radius:999px; cursor:pointer; font-weight:800; transition:.2s ease;
-    }
-    .filter:hover{color:#fff; border-color:rgba(255,255,255,.32)}
-    .filter.active{background:linear-gradient(135deg,var(--blue),var(--blue-2)); color:#fff; border-color:transparent; box-shadow:0 12px 28px rgba(47,123,255,.30)}
-    .projects{grid-template-columns:repeat(3,1fr)}
-    .project{padding:0; display:flex; flex-direction:column}
-    .project[hidden]{display:none}
-    .thumb{min-height:190px; padding:22px; display:flex; align-items:flex-end; justify-content:space-between; position:relative; overflow:hidden}
-    .thumb::before{content:""; position:absolute; inset:0; opacity:.9}
-    .thumb-ropa::before{background:radial-gradient(320px 190px at 82% 10%,rgba(255,176,32,.75),transparent 62%),linear-gradient(135deg,#123b7a,#2f7bff 55%,#7c3aed)}
-    .thumb-dashboard::before{background:radial-gradient(320px 190px at 15% 0%,rgba(56,189,248,.8),transparent 60%),linear-gradient(135deg,#06283d,#075985 58%,#0f766e)}
-    .thumb-emu::before{background:radial-gradient(320px 190px at 85% 15%,rgba(255,122,26,.85),transparent 60%),linear-gradient(135deg,#2b1454,#6d28d9 55%,#db2777)}
-    .thumb-auto::before{background:radial-gradient(320px 190px at 80% 0%,rgba(53,217,154,.72),transparent 60%),linear-gradient(135deg,#07332a,#047857 58%,#155e75)}
-    .thumb-landing::before{background:radial-gradient(320px 190px at 15% 10%,rgba(255,176,32,.78),transparent 60%),linear-gradient(135deg,#4a2105,#c2410c 58%,#be123c)}
-    .thumb-app::before{background:radial-gradient(320px 190px at 85% 10%,rgba(56,189,248,.78),transparent 60%),linear-gradient(135deg,#111827,#1d4ed8 58%,#0891b2)}
-    .thumb-art{position:relative; font-size:4.2rem; filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
-    .tag{position:relative; background:rgba(3,10,20,.58); border:1px solid rgba(255,255,255,.24); padding:7px 11px; border-radius:999px; font-size:.78rem; font-weight:850; backdrop-filter:blur(8px)}
-    .project-body{padding:24px; display:flex; flex-direction:column; flex:1}
-    .project-body p{flex:1}
-    .tech{display:flex; flex-wrap:wrap; gap:8px; margin-top:19px}
-    .tech span{font-size:.78rem; font-weight:800; color:#c9dcf2; background:rgba(47,123,255,.14); border:1px solid rgba(56,189,248,.22); padding:6px 9px; border-radius:999px}
-    .note{color:var(--muted-2); font-size:.9rem; margin-top:18px}
-
-    .skills-layout{display:grid; grid-template-columns:.92fr 1.08fr; gap:48px; align-items:start}
-    .skill-list{display:grid; gap:17px}
-    .skill-top{display:flex; justify-content:space-between; gap:18px; font-weight:800; margin-bottom:8px}
-    .skill-top span:last-child{color:var(--orange-2)}
-    .bar{height:11px; border-radius:999px; background:rgba(255,255,255,.09); overflow:hidden}
-    .bar i{display:block; height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,var(--blue),var(--blue-2),var(--orange)); transition:width 1.15s cubic-bezier(.2,.8,.2,1)}
-    .pill-cloud{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
-    .pill-cloud span{border:1px solid var(--line); background:var(--panel); padding:9px 13px; border-radius:999px; color:#dbe8f7; font-weight:700; font-size:.9rem}
-
-    .process{grid-template-columns:repeat(4,1fr)}
-    .step{padding-top:34px}
-    .step-num{
-      position:absolute; top:22px; right:24px; font-size:3.2rem; line-height:1; font-weight:950; letter-spacing:-.06em;
-      color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.25);
-    }
-
-    .contact-box{
-      display:grid; grid-template-columns:.9fr 1.1fr; gap:0; overflow:hidden; border:1px solid var(--line);
-      border-radius:30px; background:linear-gradient(145deg,rgba(47,123,255,.16),rgba(255,255,255,.04) 48%,rgba(255,122,26,.13));
-      box-shadow:var(--shadow);
-    }
-    .contact-copy{padding:42px}
-    .contact-copy p{color:var(--muted)}
-    .contact-points{list-style:none; padding:0; margin:28px 0 0; display:grid; gap:15px}
-    .contact-points li{display:flex; gap:12px; align-items:flex-start}
-    .contact-points b{display:block}
-    .contact-points span{color:var(--muted); font-size:.94rem}
-    form{padding:42px; background:rgba(4,11,21,.58); border-left:1px solid var(--line)}
-    .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
-    label{display:block; font-weight:800; font-size:.92rem; margin-bottom:8px}
-    input,select,textarea{
-      width:100%; border:1px solid var(--line); background:rgba(255,255,255,.065); color:#fff;
-      border-radius:14px; padding:14px 15px; outline:none; transition:.2s ease;
-    }
-    select option{color:#102033}
-    textarea{min-height:132px; resize:vertical}
-    input:focus,select:focus,textarea:focus{border-color:var(--blue-2); box-shadow:0 0 0 4px rgba(56,189,248,.14)}
-    .full{grid-column:1/-1}
-    .form-note{color:var(--muted); font-size:.88rem; margin:15px 0}
-    .form-status{display:none; margin-top:16px; padding:15px 17px; border-radius:15px; font-weight:750}
-    .form-status.ok{display:block; color:#c9ffe9; background:rgba(53,217,154,.13); border:1px solid rgba(53,217,154,.35)}
-    .form-status.error{display:block; color:#ffe0d6; background:rgba(255,122,26,.13); border:1px solid rgba(255,122,26,.38)}
-
-    footer{border-top:1px solid var(--line); padding:34px 0 44px; color:var(--muted)}
-    .footer-row{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap}
-    .to-top{color:#fff; font-weight:850}
-
-    .reveal{opacity:0; transform:translateY(26px); transition:opacity .7s ease,transform .7s ease}
-    .reveal.visible{opacity:1; transform:none}
-    @media (prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto} *,*::before,*::after{transition:none !important; animation:none !important}
-      .reveal{opacity:1; transform:none}
-    }
-    @media (max-width:960px){
-      .hero-grid,.skills-layout,.contact-box{grid-template-columns:1fr}
-      .services,.projects{grid-template-columns:repeat(2,1fr)}
-      .process,.stats{grid-template-columns:repeat(2,1fr)}
-      form{border-left:0; border-top:1px solid var(--line)}
-      .showcase{max-width:640px}
-    }
-    @media (max-width:720px){
-      .wrap{width:min(100% - 28px,var(--max))}
-      .menu-btn{display:block}
-      .links{
-        display:none; position:absolute; top:72px; left:14px; right:14px; padding:18px; border:1px solid var(--line);
-        border-radius:18px; background:rgba(7,17,31,.97); flex-direction:column; align-items:stretch; gap:6px; box-shadow:var(--shadow);
-      }
-      .links.open{display:flex}
-      .links a{padding:11px 12px; border-radius:11px}
-      .links a:hover{background:rgba(255,255,255,.07)}
-      .nav-cta{text-align:center}
-      .hero{padding:58px 0 52px}
-      section{padding:64px 0}
-      .services,.projects,.process,.stats,.form-grid{grid-template-columns:1fr}
-      .mini-grid{grid-template-columns:1fr}
-      .floating{right:12px; bottom:14px}
-      .contact-copy,form{padding:30px 24px}
-      .brand small{display:none}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Rafael Montero Fonseca — Ventas y software. Webs, aplicaciones, automatización, clientes, procesos, contenido y traducción ES–EN. La Habana, trabajo remoto.">
+<meta name="theme-color" content="#07111f">
+<title>Rafael Montero Fonseca — Ventas + Software</title>
+<style>
+:root{--bg:#07111f;--bg2:#0a1729;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#f4f7fb;--muted:#a9b8ca;--blue:#2f7bff;--cyan:#38bdf8;--orange:#ff7a1a;--amber:#ffb020;--green:#35d99a;--header:rgba(7,17,31,.88);--input:rgba(255,255,255,.07);--shadow:0 24px 70px rgba(0,0,0,.38);--max:1180px}
+html[data-theme="light"]{--bg:#f4f7fb;--bg2:#e8f0fa;--panel:rgba(255,255,255,.78);--panel2:#fff;--line:rgba(16,32,51,.14);--text:#102033;--muted:#52677d;--header:rgba(244,247,251,.9);--input:#fff;--shadow:0 24px 60px rgba(30,64,175,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;width:100%;overflow-x:hidden}
+body{margin:0;width:100%;max-width:100%;overflow-x:hidden;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);line-height:1.6;background:radial-gradient(900px 520px at 85% -10%,rgba(255,122,26,.20),transparent 62%),radial-gradient(900px 620px at -10% 8%,rgba(47,123,255,.28),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 52%,var(--bg))}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;max-width:100%}button{cursor:pointer}img,svg{max-width:100%}
+.wrap{width:min(var(--max),100%);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.skip{position:absolute;left:-999px;top:12px;background:#fff;color:#07111f;padding:10px 14px;border-radius:10px;z-index:100}.skip:focus{left:12px}
+header{position:sticky;top:0;z-index:60;backdrop-filter:blur(18px);background:var(--header);border-bottom:1px solid var(--line);width:100%}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.02em;flex:0 1 auto}
+.mark{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:950;background:linear-gradient(135deg,var(--blue),var(--cyan) 48%,var(--orange));box-shadow:0 12px 30px rgba(47,123,255,.35)}
+.brand small{display:block;color:var(--muted);font-size:.72rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.nav-tools{display:flex;align-items:center;gap:10px;margin-left:auto}
+.links{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:650;font-size:.95rem}
+.links a{padding:10px 12px;border-radius:999px;white-space:nowrap}.links a:hover,.links a:focus-visible{color:var(--text);background:var(--panel)}
+.nav-cta{color:#16100a!important;background:linear-gradient(135deg,var(--amber),var(--orange));box-shadow:0 12px 28px rgba(255,122,26,.28)}
+.icon-btn,.menu-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;min-height:44px;padding:9px 13px;font-weight:800}
+.menu-btn{display:none}
+.hero{padding:clamp(44px,8vw,88px) 0 clamp(42px,7vw,72px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,54px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid rgba(56,189,248,.35);background:rgba(47,123,255,.12);color:var(--cyan);border-radius:999px;font-size:.86rem;font-weight:750}
+.dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(53,217,154,.14)}
+h1{font-size:clamp(2.45rem,6.4vw,5.35rem);line-height:.98;letter-spacing:-.055em;margin:24px 0 22px;overflow-wrap:break-word}
+.grad{background:linear-gradient(92deg,var(--text) 8%,var(--cyan) 48%,var(--amber) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.02rem,2vw,1.28rem);color:var(--muted);max-width:690px;margin:0}.lead strong{color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:14px 21px;border-radius:999px;font-weight:850;border:1px solid transparent;transition:.22s ease;text-align:center}
+.btn:hover{transform:translateY(-2px)}.btn-primary{background:linear-gradient(135deg,var(--amber),var(--orange));color:#1b1106;box-shadow:0 16px 34px rgba(255,122,26,.28)}
+.btn-ghost{background:var(--panel);border-color:var(--line);color:var(--text)}.btn-blue{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:.88rem;font-weight:700}
+.chip:hover{color:var(--text);border-color:var(--cyan)}
+.showcase{position:relative;border:1px solid var(--line);border-radius:30px;padding:clamp(14px,3vw,20px);background:linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:var(--shadow);overflow:hidden;width:100%}
+.window-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 16px;color:var(--muted);font-size:.85rem;font-weight:700}
+.window-dots{display:flex;gap:7px;flex:0 0 auto}.window-dots i{width:10px;height:10px;border-radius:50%;display:block}
+.search-demo{display:flex;align-items:center;gap:8px;background:#fff;color:#425466;border-radius:15px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.22);width:100%}
+.search-demo input{flex:1 1 auto;width:100%;border:0;outline:0;background:transparent;color:#102033;padding:9px 8px;font-weight:650}
+.search-demo button{flex:0 0 auto;border:0;background:linear-gradient(135deg,var(--amber),var(--orange));color:#1b1106;padding:11px 15px;border-radius:10px;font-weight:900}
+.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.mini-card{border:1px solid var(--line);background:var(--panel);border-radius:19px;padding:17px;min-height:150px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:var(--text);width:100%}
+.mini-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.mini-card .icon{font-size:1.65rem;margin-bottom:10px}.mini-card h3{margin:0 0 5px;font-size:1rem}.mini-card p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.45}
+.price{color:var(--amber);font-weight:900;margin-top:auto;padding-top:10px}
+.floating{margin-top:16px;background:#fff;color:#102033;border-radius:17px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.25);font-weight:850;width:100%}
+.floating small{display:block;color:#68798d;font-weight:700}
+section{padding:clamp(56px,9vw,86px) 0}.section-head{max-width:760px;margin-bottom:36px}
+.kicker{color:var(--amber);font-weight:900;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}
+h2{font-size:clamp(1.95rem,4.4vw,3.35rem);line-height:1.06;letter-spacing:-.04em;margin:12px 0 14px}.section-head p{color:var(--muted);font-size:1.07rem;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-bottom:18px}
+.stat{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:22px}.stat b{font-size:2rem;letter-spacing:-.04em;display:block}.stat span{color:var(--muted);font-size:.92rem}
+.grid{display:grid;gap:18px}.services,.projects{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));border-radius:22px;padding:27px;transition:.25s ease;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.42);box-shadow:0 22px 48px rgba(0,0,0,.22)}
+.card .icon{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;font-size:1.45rem;margin-bottom:19px;background:linear-gradient(135deg,rgba(47,123,255,.28),rgba(255,122,26,.22));border:1px solid var(--line)}
+.card h3{margin:0 0 10px;font-size:1.22rem;letter-spacing:-.02em}.card p{margin:0;color:var(--muted)}
+.card ul{margin:17px 0 20px;padding:0;list-style:none;color:var(--text);font-size:.94rem}.card li{padding:5px 0 5px 24px;position:relative}.card li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:950}
+.card .btn{width:100%;min-height:48px;padding:12px 16px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);min-height:46px;padding:10px 16px;border-radius:999px;font-weight:800;transition:.2s ease}
+.filter:hover{color:var(--text);border-color:var(--cyan)}.filter.active{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border-color:transparent;box-shadow:0 12px 28px rgba(47,123,255,.30)}
+.project{padding:0;display:flex;flex-direction:column}.project[hidden]{display:none}
+.thumb{min-height:180px;padding:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative;overflow:hidden;color:#fff}
+.thumb::before{content:"";position:absolute;inset:0}.thumb-ropa::before{background:radial-gradient(320px 190px at 82% 10%,rgba(255,176,32,.75),transparent 62%),linear-gradient(135deg,#123b7a,#2f7bff 55%,#7c3aed)}
+.thumb-dashboard::before{background:radial-gradient(320px 190px at 15% 0%,rgba(56,189,248,.8),transparent 60%),linear-gradient(135deg,#06283d,#075985 58%,#0f766e)}
+.thumb-emu::before{background:radial-gradient(320px 190px at 85% 15%,rgba(56,189,248,.85),transparent 60%),linear-gradient(135deg,#061a3a,#155eaa 55%,#38bdf8)}
+.thumb-auto::before{background:radial-gradient(320px 190px at 80% 0%,rgba(53,217,154,.72),transparent 60%),linear-gradient(135deg,#07332a,#047857 58%,#155e75)}
+.thumb-landing::before{background:radial-gradient(320px 190px at 15% 10%,rgba(255,176,32,.78),transparent 60%),linear-gradient(135deg,#4a2105,#c2410c 58%,#be123c)}
+.thumb-app::before{background:radial-gradient(320px 190px at 85% 10%,rgba(56,189,248,.78),transparent 60%),linear-gradient(135deg,#111827,#1d4ed8 58%,#0891b2)}
+.thumb-art{position:relative;font-size:4rem;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.tag{position:relative;background:rgba(3,10,20,.58);border:1px solid rgba(255,255,255,.24);padding:7px 11px;border-radius:999px;font-size:.78rem;font-weight:850;text-align:center}
+.project-body{padding:24px;display:flex;flex-direction:column;flex:1}.project-body p{flex:1}
+.tech{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0}.tech span{font-size:.78rem;font-weight:800;color:var(--cyan);background:rgba(47,123,255,.14);border:1px solid rgba(56,189,248,.22);padding:6px 9px;border-radius:999px}
+.project-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.project-actions .btn{width:100%;padding-inline:10px}
+.note{color:var(--muted);font-size:.9rem;margin-top:18px}.empty{display:none;border:1px dashed var(--line);border-radius:18px;padding:24px;color:var(--muted);text-align:center}.empty.show{display:block}
+.skills-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,5vw,48px);align-items:start}
+.skill-list{display:grid;gap:17px}.skill-top{display:flex;justify-content:space-between;gap:18px;font-weight:800;margin-bottom:8px}.skill-top span:last-child{color:var(--amber);text-align:right}
+.bar{height:11px;border-radius:999px;background:var(--panel2);overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--orange));transition:width 1.15s cubic-bezier(.2,.8,.2,1)}
+.pill-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.pill-cloud button{border:1px solid var(--line);background:var(--panel);padding:9px 13px;border-radius:999px;color:var(--text);font-weight:700;font-size:.9rem}
+.pill-cloud button:hover,.pill-cloud button.active{border-color:var(--cyan);background:rgba(47,123,255,.18)}
+.process{grid-template-columns:repeat(4,minmax(0,1fr))}.step{padding-top:34px}.step-num{position:absolute;top:22px;right:24px;font-size:3rem;line-height:1;font-weight:950;color:transparent;-webkit-text-stroke:1px var(--muted);opacity:.45}
+.contact-box{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);overflow:hidden;border:1px solid var(--line);border-radius:30px;background:linear-gradient(145deg,rgba(47,123,255,.16),var(--panel) 48%,rgba(255,122,26,.13));box-shadow:var(--shadow)}
+.contact-copy{padding:clamp(26px,5vw,42px)}.contact-copy p{color:var(--muted)}
+.contact-points{list-style:none;padding:0;margin:28px 0;display:grid;gap:15px}.contact-points li{display:flex;gap:12px;align-items:flex-start}.contact-points b{display:block}.contact-points span{color:var(--muted);font-size:.94rem}
+.contact-actions{display:grid;gap:12px}.contact-actions .btn{width:100%}
+form{padding:clamp(26px,5vw,42px);background:var(--panel);border-left:1px solid var(--line)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}label{display:block;font-weight:800;font-size:.92rem;margin-bottom:8px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:14px;padding:14px 15px;outline:none;transition:.2s ease}
+select option{color:#102033}textarea{min-height:132px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(56,189,248,.14)}
+.full{grid-column:1/-1}.form-note{color:var(--muted);font-size:.88rem;margin:15px 0}
+.form-status{display:none;margin-top:16px;padding:15px 17px;border-radius:15px;font-weight:750;overflow-wrap:anywhere}
+.form-status.ok{display:block;color:#087f5b;background:rgba(53,217,154,.13);border:1px solid rgba(53,217,154,.35)}
+.form-status.error{display:block;color:#c2410c;background:rgba(255,122,26,.13);border:1px solid rgba(255,122,26,.38)}
+.send-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.send-grid .btn{width:100%}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted)}.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.footer-actions{display:flex;gap:10px;flex-wrap:wrap}.to-top{color:var(--text);font-weight:850;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 15px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:90;background:#fff;color:#102033;border-radius:999px;padding:12px 18px;font-weight:850;box-shadow:0 18px 44px rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:.25s ease;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:1020px){.links{gap:2px}.links a{padding-inline:9px}.hero-grid,.skills-layout,.contact-box{grid-template-columns:minmax(0,1fr)}.services,.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.process,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}form{border-left:0;border-top:1px solid var(--line)}.showcase{max-width:680px}}
+@media(max-width:760px){
+ html{scroll-padding-top:76px}.nav{min-height:68px}.brand small{display:none}.brand span:last-child{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .menu-btn{display:block}.links{display:none;position:absolute;top:calc(100% + 8px);left:16px;right:16px;width:auto;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--header);flex-direction:column;align-items:stretch;gap:4px;box-shadow:var(--shadow)}
+ .links.open{display:flex}.links a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px;border-radius:12px;text-align:center}
+ .hero{padding-top:42px}.actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.actions .btn{width:100%;padding-inline:12px}
+ .services,.projects,.process,.stats,.form-grid{grid-template-columns:minmax(0,1fr)}
+ .mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-card{padding:14px;min-height:142px}
+ .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.filter{width:100%;padding-inline:8px}.filter:first-child{grid-column:1/-1}
+ .project-actions,.send-grid{grid-template-columns:minmax(0,1fr)}
+ .window-bar span:nth-child(2){display:none}.search-demo input{font-size:.95rem}.search-demo button{padding-inline:12px}
+ .thumb{min-height:160px}.footer-row{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:430px){
+ .wrap{padding-inline:16px}.brand{gap:9px}.mark{width:38px;height:38px;flex-basis:38px}.brand span:last-child{max-width:112px;font-size:.95rem}
+ .icon-btn,.menu-btn{padding-inline:10px}.actions{grid-template-columns:minmax(0,1fr)}.hero-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chip{text-align:center}
+ .mini-grid{grid-template-columns:minmax(0,1fr)}.mini-card{min-height:0}.filters{grid-template-columns:minmax(0,1fr)}.filter:first-child{grid-column:auto}
+ h1{font-size:2.55rem}.card{padding:23px}.stat{padding:19px}
+}
+</style>
 </head>
 <body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#inicio" aria-label="Rafael Montero Fonseca, inicio"><span class="mark" aria-hidden="true">R</span><span>Rafael Montero<small>Ventas + Software</small></span></a>
+  <div class="nav-tools">
+   <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema claro u oscuro" aria-pressed="false">☀️ Tema</button>
+   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">☰ Menú</button>
+  </div>
+  <nav class="links" id="menu" aria-label="Navegación principal">
+   <a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#proceso">Proceso</a><a class="nav-cta" href="#contacto">Hablemos</a>
+  </nav>
+ </div>
+</header>
 
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#inicio" aria-label="Rafael Montero Fonseca, inicio">
-        <span class="mark" aria-hidden="true">R</span>
-        <span>Rafael Montero<small>Ventas + Software</small></span>
-      </a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
-      <nav class="links" id="menu" aria-label="Navegación principal">
-        <a href="#servicios">Servicios</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#habilidades">Habilidades</a>
-        <a href="#proceso">Proceso</a>
-        <a class="nav-cta" href="#contacto">Hablemos</a>
-      </nav>
-    </div>
-  </header>
+<main id="contenido">
+<section class="hero" id="inicio"><div class="wrap hero-grid">
+ <div class="reveal">
+  <span class="eyebrow"><span class="dot" aria-hidden="true"></span> La Habana · Trabajo remoto</span>
+  <h1>Vendo mejor.<br><span class="grad">Construyo software que ayuda a vender.</span></h1>
+  <p class="lead">Soy <strong>Rafael Montero Fonseca</strong>. Mi propuesta principal combina <strong>ventas + desarrollo de software</strong> para llevar negocios al siguiente nivel: páginas web atractivas, aplicaciones, automatización, organización de clientes y procesos, contenido y traducción español–inglés.</p>
+  <div class="actions">
+   <a class="btn btn-primary" href="#proyectos">Ver proyectos →</a>
+   <a class="btn btn-ghost" href="#servicios">Explorar servicios</a>
+   <button class="btn btn-blue" id="cvBtn" type="button">⬇ Descargar CV</button>
+   <a class="btn btn-ghost" href="https://wa.me/51896414?text=Hola%20Rafael%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <div class="hero-meta" aria-label="Especialidades principales">
+   <button class="chip" type="button" data-service="Página web o tienda">🌐 Páginas web</button>
+   <button class="chip" type="button" data-service="Aplicación o dashboard">📱 Aplicaciones</button>
+   <button class="chip" type="button" data-service="Automatización y procesos">⚙️ Automatización</button>
+   <button class="chip" type="button" data-service="Clientes y ventas">🤝 Clientes y procesos</button>
+   <button class="chip" type="button" data-service="Contenido o traducción ES–EN">🌎 ES–EN · B1</button>
+  </div>
+ </div>
 
-  <main id="contenido">
-    <section class="hero" id="inicio">
-      <div class="wrap hero-grid">
-        <div class="reveal">
-          <span class="eyebrow"><span class="dot" aria-hidden="true"></span> La Habana · Trabajo remoto</span>
-          <h1>Vendo mejor.<br><span class="grad">Construyo software que ayuda a vender.</span></h1>
-          <p class="lead">
-            Soy <strong>Rafael Montero Fonseca</strong>. Mi propuesta principal combina
-            <strong>ventas + desarrollo de software</strong> para llevar negocios al siguiente nivel:
-            páginas web atractivas, aplicaciones, automatización, organización de clientes y procesos,
-            contenido y traducción español–inglés.
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#proyectos">Ver proyectos →</a>
-            <a class="btn btn-ghost" href="#servicios">Explorar servicios</a>
-          </div>
-          <div class="hero-meta" aria-label="Especialidades principales">
-            <span class="chip">🌐 Páginas web</span>
-            <span class="chip">📱 Aplicaciones</span>
-            <span class="chip">⚙️ Automatización</span>
-            <span class="chip">🤝 Clientes y procesos</span>
-            <span class="chip">🌎 ES–EN · Nivel B1</span>
-          </div>
-        </div>
+ <div class="showcase reveal" aria-label="Buscador y accesos a proyectos">
+  <div class="window-bar"><span class="window-dots" aria-hidden="true"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span><span>negocio · panel de proyectos</span><span>● en línea</span></div>
+  <form class="search-demo" id="projectSearchForm" role="search">
+   <label class="skip" for="projectSearch">Buscar proyectos</label>
+   <input id="projectSearch" type="search" placeholder="Buscar tienda, dashboard, emulador…" autocomplete="off">
+   <button type="submit">Buscar</button>
+  </form>
+  <div class="mini-grid">
+   <button class="mini-card" type="button" data-go="https://rafemto.github.io/tienda-ropa/"><span class="icon">🛍️</span><h3>Tienda en línea</h3><p>Catálogo, filtros, favoritos y carrito funcional.</p><span class="price">Abrir tienda →</span></button>
+   <button class="mini-card" type="button" data-go="https://rafemto.github.io/sales-automation-dashboard/"><span class="icon">📈</span><h3>Panel de ventas</h3><p>Pedidos, clientes, gráficos y automatizaciones.</p><span class="price">Abrir dashboard →</span></button>
+   <button class="mini-card" type="button" data-service="Automatización y procesos"><span class="icon">🤖</span><h3>Automatización</h3><p>Menos tareas repetidas, más tiempo para vender.</p><span class="price">Pedir este servicio →</span></button>
+   <button class="mini-card" type="button" data-service="Contenido o traducción ES–EN"><span class="icon">✍️</span><h3>Contenido que convierte</h3><p>Textos directos, anuncios y traducción ES–EN.</p><span class="price">Pedir este servicio →</span></button>
+  </div>
+  <div class="floating">Ventas + Software<small>Una sola persona, visión completa</small></div>
+ </div>
+</div></section>
 
-        <div class="showcase reveal" aria-label="Vista conceptual de una tienda y panel de ventas">
-          <div class="window-bar">
-            <span class="window-dots" aria-hidden="true">
-              <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
-            </span>
-            <span>negocio · panel conceptual</span>
-            <span>● en línea</span>
-          </div>
-          <div class="search-demo" aria-hidden="true">
-            <span>🔎</span><span>Buscar productos, clientes o pedidos…</span><b>Buscar</b>
-          </div>
-          <div class="mini-grid">
-            <article class="mini-card">
-              <div class="icon" aria-hidden="true">🛍️</div>
-              <h3>Tienda en línea</h3>
-              <p>Catálogo claro, fichas completas y compra sin fricción.</p>
-              <div class="price">Listo para vender</div>
-            </article>
-            <article class="mini-card">
-              <div class="icon" aria-hidden="true">📈</div>
-              <h3>Panel de ventas</h3>
-              <p>Pedidos, clientes e inventario en un solo lugar.</p>
-              <div class="price">Todo organizado</div>
-            </article>
-            <article class="mini-card">
-              <div class="icon" aria-hidden="true">🤖</div>
-              <h3>Automatización</h3>
-              <p>Menos tareas repetidas, más tiempo para atender y vender.</p>
-              <div class="price">Ahorra horas</div>
-            </article>
-            <article class="mini-card">
-              <div class="icon" aria-hidden="true">✍️</div>
-              <h3>Contenido que convierte</h3>
-              <p>Textos directos, anuncios y traducción ES–EN.</p>
-              <div class="price">Mensaje claro</div>
-            </article>
-          </div>
-          <div class="floating">Ventas + Software<small>Una sola persona, visión completa</small></div>
-        </div>
-      </div>
-    </section>
+<div class="wrap stats" aria-label="Resumen de capacidades">
+ <div class="stat reveal"><b><span data-count="6">0</span></b><span>áreas de servicio combinadas</span></div>
+ <div class="stat reveal"><b><span data-count="2">0</span></b><span>idiomas: español e inglés B1</span></div>
+ <div class="stat reveal"><b><span data-count="100">0</span>%</b><span>enfoque remoto y comunicación clara</span></div>
+ <div class="stat reveal"><b>1</b><span>objetivo: vender y funcionar mejor</span></div>
+</div>
 
-    <div class="wrap stats" aria-label="Resumen de capacidades">
-      <div class="stat reveal"><b><span data-count="6">0</span></b><span>áreas de servicio combinadas</span></div>
-      <div class="stat reveal"><b><span data-count="2">0</span></b><span>idiomas de trabajo: español e inglés B1</span></div>
-      <div class="stat reveal"><b><span data-count="100">0</span>%</b><span>enfoque remoto y comunicación clara</span></div>
-      <div class="stat reveal"><b>1</b><span>objetivo: que tu negocio venda y funcione mejor</span></div>
-    </div>
+<section id="servicios"><div class="wrap">
+ <div class="section-head reveal"><span class="kicker">Servicios</span><h2>Lo que puedo construir y mejorar para tu negocio</h2><p>Cada página, aplicación o proceso debe ayudarte a conseguir clientes, atenderlos mejor y trabajar con menos desorden. Toca un servicio y el formulario queda listo.</p></div>
+ <div class="grid services" id="serviceGrid"></div>
+</div></section>
 
-    <section id="servicios">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">Servicios</span>
-          <h2>Lo que puedo construir y mejorar para tu negocio</h2>
-          <p>No separo la tecnología de la venta: cada página, aplicación o proceso debe ayudarte a conseguir clientes, atenderlos mejor y trabajar con menos desorden.</p>
-        </div>
+<section id="proyectos"><div class="wrap">
+ <div class="section-head reveal"><span class="kicker">Proyectos</span><h2>Ideas convertidas en productos</h2><p>Filtra, busca y abre los proyectos reales publicados. Sin datos de clientes ni información privada.</p></div>
+ <div class="filters reveal" role="group" aria-label="Filtrar proyectos">
+  <button class="filter active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+  <button class="filter" type="button" data-filter="web" aria-pressed="false">Web y tiendas</button>
+  <button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button>
+  <button class="filter" type="button" data-filter="automatizacion" aria-pressed="false">Automatización</button>
+  <button class="filter" type="button" data-filter="juegos" aria-pressed="false">Videojuegos</button>
+ </div>
+ <div class="grid projects" id="projectGrid"></div>
+ <div class="empty" id="projectEmpty">No encontré proyectos con ese criterio. <button class="filter" id="clearSearch" type="button">Ver todos</button></div>
+ <p class="note" id="projectCount" aria-live="polite"></p>
+</div></section>
 
-        <div class="grid services">
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">🌐</div>
-            <h3>Páginas web que venden</h3>
-            <p>Sitios rápidos, claros y adaptados al móvil para presentar tu negocio y convertir visitas en contactos o pedidos.</p>
-            <ul><li>Landing pages y sitios corporativos</li><li>Catálogos y tiendas</li><li>Diseño responsive</li></ul>
-          </article>
+<section id="habilidades"><div class="wrap skills-layout">
+ <div class="section-head reveal" style="margin-bottom:0"><span class="kicker">Habilidades</span><h2>Ventas con mentalidad de producto</h2><p>Uno la parte comercial con la técnica: entiendo qué necesita el cliente, lo traduzco a una página, aplicación o proceso, y lo dejo funcionando. Toca una habilidad para pedir un proyecto relacionado.</p>
+  <div class="pill-cloud" id="skillPills" aria-label="Herramientas y capacidades"></div>
+ </div>
+ <div class="skill-list reveal" id="skillList" aria-label="Nivel orientativo de habilidades"></div>
+</div></section>
 
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">📱</div>
-            <h3>Aplicaciones útiles</h3>
-            <p>Herramientas web y móviles pensadas para resolver tareas reales de tu equipo, sin pantallas innecesarias.</p>
-            <ul><li>Gestión de pedidos e inventario</li><li>Paneles administrativos</li><li>Prototipos funcionales</li></ul>
-          </article>
+<section id="proceso"><div class="wrap">
+ <div class="section-head reveal"><span class="kicker">Proceso</span><h2>Claro desde el primer mensaje</h2><p>Primero entendemos el problema, después construimos lo necesario y lo dejamos listo para usar.</p></div>
+ <div class="grid process">
+  <article class="card step reveal"><span class="step-num">01</span><div class="icon">💬</div><h3>Escuchar y definir</h3><p>Qué vendes, a quién, qué te frena hoy y qué resultado necesitas.</p></article>
+  <article class="card step reveal"><span class="step-num">02</span><div class="icon">🧭</div><h3>Proponer el camino</h3><p>Alcance, prioridades y una solución sencilla antes de complicar nada.</p></article>
+  <article class="card step reveal"><span class="step-num">03</span><div class="icon">🛠️</div><h3>Construir y revisar</h3><p>Desarrollo por partes, con revisiones visibles y ajustes según tu negocio.</p></article>
+  <article class="card step reveal"><span class="step-num">04</span><div class="icon">🚀</div><h3>Lanzar y mejorar</h3><p>Entrega, explicación de uso y mejoras basadas en clientes reales.</p></article>
+ </div>
+ <div class="actions"><a class="btn btn-primary" href="#contacto">Empezar mi proyecto →</a><button class="btn btn-ghost" id="copyEmailBtn" type="button">Copiar correo</button></div>
+</div></section>
 
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">⚙️</div>
-            <h3>Automatización</h3>
-            <p>Conecto pasos repetitivos para reducir errores, copiar menos datos y responder más rápido.</p>
-            <ul><li>Flujos de trabajo</li><li>Reportes y alertas</li><li>Organización de información</li></ul>
-          </article>
+<section id="contacto"><div class="wrap"><div class="contact-box reveal">
+ <div class="contact-copy">
+  <span class="kicker">Contacto</span><h2>Cuéntame qué quieres vender o mejorar</h2>
+  <p>Completa el formulario y envíalo por WhatsApp o correo. Se abre tu aplicación con el mensaje ya escrito; aquí no se guarda ningún dato.</p>
+  <ul class="contact-points">
+   <li><span>📍</span><div><b>La Habana, Cuba</b><span>Trabajo remoto para clientes de cualquier lugar.</span></div></li>
+   <li><span>💼</span><div><b>Ventas + software</b><span>Webs, apps, automatización, clientes, procesos y contenido.</span></div></li>
+   <li><span>🌎</span><div><b>Español e inglés B1</b><span>Comunicación y traducción ES–EN comercial.</span></div></li>
+  </ul>
+  <div class="contact-actions">
+   <a class="btn btn-primary" href="https://wa.me/51896414?text=Hola%20Rafael%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener">💬 WhatsApp directo</a>
+   <a class="btn btn-ghost" href="mailto:rafarosev@gmail.com?subject=Proyecto%20desde%20tu%20portafolio">✉️ Escribir correo</a>
+   <a class="btn btn-ghost" href="sms:51896414">📩 Enviar SMS</a>
+  </div>
+ </div>
+ <form id="contactForm" novalidate>
+  <div class="form-grid">
+   <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required></div>
+   <div><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" required></div>
+   <div class="full"><label for="servicio">Servicio que necesitas</label>
+    <select id="servicio" name="servicio" required><option value="">Selecciona una opción…</option><option>Página web o tienda</option><option>Aplicación o dashboard</option><option>Automatización y procesos</option><option>Clientes y ventas</option><option>Contenido o traducción ES–EN</option><option>Otro proyecto</option></select></div>
+   <div class="full"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" placeholder="Describe tu negocio, qué necesitas y qué resultado buscas…" required></textarea></div>
+  </div>
+  <p class="form-note">🔒 Sin servidor intermedio: el mensaje se prepara en tu navegador y se abre en WhatsApp o en tu correo.</p>
+  <div class="send-grid">
+   <button class="btn btn-primary" type="submit" data-channel="whatsapp">Enviar por WhatsApp →</button>
+   <button class="btn btn-blue" type="submit" data-channel="email">Enviar por correo →</button>
+  </div>
+  <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+ </form>
+</div></div></section>
+</main>
 
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">🤝</div>
-            <h3>Clientes y procesos</h3>
-            <p>Ordeno la captación, el seguimiento y la atención para que ninguna oportunidad se pierda por desorganización.</p>
-            <ul><li>Embudo de ventas sencillo</li><li>Seguimiento de clientes</li><li>Procesos claros para el equipo</li></ul>
-          </article>
+<footer><div class="wrap footer-row">
+ <span>© <span id="year"></span> Rafael Montero Fonseca · Ventas + Software · La Habana, remoto.</span>
+ <div class="footer-actions">
+  <a class="to-top" href="#proyectos">Proyectos</a>
+  <a class="to-top" href="https://wa.me/51896414" target="_blank" rel="noopener">WhatsApp</a>
+  <button class="to-top" id="topBtn" type="button">Volver arriba ↑</button>
+ </div>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">✍️</div>
-            <h3>Contenido y anuncios</h3>
-            <p>Textos directos y completos para explicar el valor de tu producto sin rodeos ni promesas vacías.</p>
-            <ul><li>Descripciones de productos</li><li>Publicaciones comerciales</li><li>Revisión y mejora de textos</li></ul>
-          </article>
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+$("#year").textContent=new Date().getFullYear();
 
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">🌎</div>
-            <h3>Traducción ES–EN</h3>
-            <p>Traducción español–inglés e inglés–español con nivel B1, cuidando el sentido comercial y el tono.</p>
-            <ul><li>Páginas y fichas de producto</li><li>Mensajes comerciales</li><li>Contenido para redes</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
+var toastTimer;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
 
-    <section id="proyectos">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">Proyectos</span>
-          <h2>Ideas convertidas en productos</h2>
-          <p>Ejemplos de trabajo y conceptos demostrativos. Filtra por tipo de proyecto para ver el enfoque de cada uno.</p>
-        </div>
+/* Tema persistente */
+var themeBtn=$("#themeBtn");
+function setTheme(theme){
+ document.documentElement.setAttribute("data-theme",theme);
+ themeBtn.textContent=theme==="dark"?"☀️ Tema":"🌙 Tema";
+ themeBtn.setAttribute("aria-pressed",String(theme==="light"));
+ try{localStorage.setItem("rafael-theme",theme)}catch(e){}
+}
+var savedTheme="dark";try{savedTheme=localStorage.getItem("rafael-theme")||"dark"}catch(e){}
+setTheme(savedTheme==="light"?"light":"dark");
+themeBtn.addEventListener("click",function(){
+ var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+ setTheme(next);toast(next==="light"?"Tema claro activado":"Tema oscuro activado");
+});
 
-        <div class="filters reveal" role="group" aria-label="Filtrar proyectos">
-          <button class="filter active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-          <button class="filter" type="button" data-filter="web" aria-pressed="false">Web y tiendas</button>
-          <button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button>
-          <button class="filter" type="button" data-filter="automatizacion" aria-pressed="false">Automatización</button>
-          <button class="filter" type="button" data-filter="juegos" aria-pressed="false">Videojuegos</button>
-        </div>
+/* Menú móvil */
+var menuBtn=$("#menuBtn"),menu=$("#menu");
+function closeMenu(){menu.classList.remove("open");menuBtn.setAttribute("aria-expanded","false")}
+menuBtn.addEventListener("click",function(){
+ var open=menu.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));
+});
+menu.addEventListener("click",function(e){if(e.target.closest("a"))closeMenu()});
+document.addEventListener("click",function(e){if(menu.classList.contains("open")&&!e.target.closest("header"))closeMenu()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
+window.addEventListener("resize",function(){if(window.innerWidth>760)closeMenu()});
 
-        <div class="grid projects" id="projectGrid">
-          <article class="card project reveal" data-category="web">
-            <div class="thumb thumb-ropa"><span class="thumb-art" aria-hidden="true">👕</span><span class="tag">Tienda en línea</span></div>
-            <div class="project-body">
-              <h3>Tienda de ropa</h3>
-              <p>Catálogo visual con categorías, tallas, precios y fichas pensadas para decidir rápido desde el móvil. Diseño comercial, búsqueda clara y llamada a la acción visible.</p>
-              <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></div>
-            </div>
-          </article>
+/* Datos y render */
+var services=[
+ ["🌐","Páginas web que venden","Sitios rápidos, claros y adaptados al móvil para convertir visitas en contactos o pedidos.",["Landing pages y sitios corporativos","Catálogos y tiendas","Diseño responsive"],"Página web o tienda"],
+ ["📱","Aplicaciones útiles","Herramientas web y móviles para resolver tareas reales sin pantallas innecesarias.",["Gestión de pedidos e inventario","Paneles administrativos","Prototipos funcionales"],"Aplicación o dashboard"],
+ ["⚙️","Automatización","Conecto pasos repetitivos para reducir errores y responder más rápido.",["Flujos de trabajo","Reportes y alertas","Organización de información"],"Automatización y procesos"],
+ ["🤝","Clientes y procesos","Ordeno captación, seguimiento y atención para no perder oportunidades.",["Embudo de ventas sencillo","Seguimiento de clientes","Procesos claros"],"Clientes y ventas"],
+ ["✍️","Contenido y anuncios","Textos directos para explicar el valor de tu producto sin rodeos.",["Descripciones de productos","Publicaciones comerciales","Mejora de textos"],"Contenido o traducción ES–EN"],
+ ["🌎","Traducción ES–EN","Traducción español–inglés con nivel B1 y sentido comercial.",["Páginas y fichas","Mensajes comerciales","Contenido para redes"],"Contenido o traducción ES–EN"]
+];
+$("#serviceGrid").innerHTML=services.map(function(s){
+ return '<article class="card reveal"><div class="icon" aria-hidden="true">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p><ul>'+s[3].map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul><button class="btn btn-ghost" type="button" data-service="'+s[4]+'">Quiero este servicio →</button></article>';
+}).join("");
 
-          <article class="card project reveal" data-category="software">
-            <div class="thumb thumb-dashboard"><span class="thumb-art" aria-hidden="true">📊</span><span class="tag">Dashboard</span></div>
-            <div class="project-body">
-              <h3>Dashboard de ventas</h3>
-              <p>Panel para seguir pedidos, clientes, productos e ingresos con indicadores fáciles de leer y prioridades claras para el día a día.</p>
-              <div class="tech"><span>Panel admin</span><span>Datos</span><span>Reportes</span><span>UX</span></div>
-            </div>
-          </article>
+var projects=[
+ {title:"Tienda de ropa VESTIA",cat:"web",icon:"👕",tag:"Tienda en línea",cls:"thumb-ropa",desc:"Catálogo con búsqueda, filtros, favoritos, carrito y checkout funcional desde el móvil.",tech:["HTML","CSS","JavaScript","Carrito"],url:"https://rafemto.github.io/tienda-ropa/",repo:"https://github.com/rafemto/tienda-ropa"},
+ {title:"Dashboard de ventas",cat:"software automatizacion",icon:"📊",tag:"Dashboard",cls:"thumb-dashboard",desc:"Panel con KPIs, gráficos, pedidos, clientes, filtros, exportación CSV y automatizaciones.",tech:["Dashboard","Datos","Reportes","Automatización"],url:"https://rafemto.github.io/sales-automation-dashboard/",repo:"https://github.com/rafemto/sales-automation-dashboard"},
+ {title:"Twilight-emu",cat:"juegos software",icon:"🎮",tag:"Emulador 32-bit",cls:"thumb-emu",desc:"Proyecto de emulación con interfaz azul, enfocado en rendimiento y experiencia móvil.",tech:["Android","Rendimiento","Videojuegos","Pruebas"],url:"https://rafemto.github.io/Twilight-emu/",repo:"https://github.com/rafemto/Twilight-emu"},
+ {title:"Automatización comercial",cat:"automatizacion software",icon:"🤖",tag:"Automatización",cls:"thumb-auto",desc:"Flujos para organizar publicaciones, pedidos y seguimiento de clientes con menos trabajo manual.",tech:["Flujos","Procesos","Clientes","Productividad"],service:"Automatización y procesos"},
+ {title:"Landing para servicios",cat:"web",icon:"🚀",tag:"Landing page",cls:"thumb-landing",desc:"Página de captación con propuesta de valor, beneficios, preguntas frecuentes y contacto directo.",tech:["Conversión","Copywriting","SEO básico","Diseño"],service:"Página web o tienda"},
+ {title:"Gestión de pedidos",cat:"software automatizacion",icon:"📦",tag:"Aplicación",cls:"thumb-app",desc:"Aplicación para registrar pedidos, estados, entregas e inventario en equipos pequeños.",tech:["App web","Inventario","Pedidos","Equipo"],service:"Aplicación o dashboard"}
+];
+$("#projectGrid").innerHTML=projects.map(function(p){
+ var actions=p.url
+  ?'<a class="btn btn-primary" href="'+p.url+'" target="_blank" rel="noopener">Abrir proyecto →</a><a class="btn btn-ghost" href="'+p.repo+'" target="_blank" rel="noopener">Ver código</a>'
+  :'<button class="btn btn-primary" type="button" data-service="'+p.service+'">Quiero algo así →</button><a class="btn btn-ghost" href="#contacto">Hablar del proyecto</a>';
+ return '<article class="card project reveal" data-category="'+p.cat+'" data-search="'+(p.title+" "+p.desc+" "+p.tech.join(" ")).toLowerCase()+'"><div class="thumb '+p.cls+'"><span class="thumb-art" aria-hidden="true">'+p.icon+'</span><span class="tag">'+p.tag+'</span></div><div class="project-body"><h3>'+p.title+'</h3><p>'+p.desc+'</p><div class="tech">'+p.tech.map(function(t){return "<span>"+t+"</span>"}).join("")+'</div><div class="project-actions">'+actions+'</div></div></article>';
+}).join("");
 
-          <article class="card project reveal" data-category="juegos software">
-            <div class="thumb thumb-emu"><span class="thumb-art" aria-hidden="true">🎮</span><span class="tag">Secundario</span></div>
-            <div class="project-body">
-              <h3>Emuladores y videojuegos</h3>
-              <p>Experiencia secundaria en desarrollo y adaptación de emuladores y proyectos de videojuegos, con atención al rendimiento y a la experiencia en dispositivos móviles.</p>
-              <div class="tech"><span>Android</span><span>Rendimiento</span><span>Videojuegos</span><span>Pruebas</span></div>
-            </div>
-          </article>
+var skills=[["Ventas y atención al cliente","Principal",92,"Clientes y ventas"],["Desarrollo web","Principal",88,"Página web o tienda"],["Aplicaciones y paneles","Avanzado",84,"Aplicación o dashboard"],["Automatización y procesos","Avanzado",86,"Automatización y procesos"],["Contenido comercial","Avanzado",85,"Contenido o traducción ES–EN"],["Inglés ES–EN","B1",62,"Contenido o traducción ES–EN"],["Videojuegos y emuladores","Secundario",76,"Otro proyecto"]];
+$("#skillList").innerHTML=skills.map(function(s){
+ return '<div class="skill"><div class="skill-top"><span>'+s[0]+'</span><span>'+s[1]+'</span></div><div class="bar"><i data-level="'+s[2]+'"></i></div></div>';
+}).join("");
+var pills=[["HTML5","Página web o tienda"],["CSS3","Página web o tienda"],["JavaScript","Aplicación o dashboard"],["Diseño responsive","Página web o tienda"],["Aplicaciones web","Aplicación o dashboard"],["Android","Aplicación o dashboard"],["Automatización","Automatización y procesos"],["Copywriting","Contenido o traducción ES–EN"],["Atención al cliente","Clientes y ventas"],["Traducción ES–EN B1","Contenido o traducción ES–EN"],["Videojuegos","Otro proyecto"]];
+$("#skillPills").innerHTML=pills.map(function(p){return '<button type="button" data-service="'+p[1]+'">'+p[0]+'</button>'}).join("");
 
-          <article class="card project reveal" data-category="automatizacion software">
-            <div class="thumb thumb-auto"><span class="thumb-art" aria-hidden="true">🤖</span><span class="tag">Automatización</span></div>
-            <div class="project-body">
-              <h3>Automatización comercial</h3>
-              <p>Flujos para organizar publicaciones, pedidos y seguimiento de clientes, reduciendo trabajo manual repetitivo y errores de copia.</p>
-              <div class="tech"><span>Flujos</span><span>Procesos</span><span>Clientes</span><span>Productividad</span></div>
-            </div>
-          </article>
+/* Servicio -> formulario */
+function chooseService(service){
+ var select=$("#servicio");select.value=service;
+ document.getElementById("contacto").scrollIntoView({behavior:"smooth",block:"start"});
+ setTimeout(function(){$("#nombre").focus({preventScroll:true})},650);
+ toast("Servicio seleccionado: "+service);
+}
+document.addEventListener("click",function(e){
+ var serviceBtn=e.target.closest("[data-service]");
+ if(serviceBtn){chooseService(serviceBtn.getAttribute("data-service"));return}
+ var goBtn=e.target.closest("[data-go]");
+ if(goBtn){window.open(goBtn.getAttribute("data-go"),"_blank","noopener")}
+});
 
-          <article class="card project reveal" data-category="web">
-            <div class="thumb thumb-landing"><span class="thumb-art" aria-hidden="true">🚀</span><span class="tag">Landing page</span></div>
-            <div class="project-body">
-              <h3>Landing para servicios</h3>
-              <p>Página de captación con propuesta de valor, beneficios, prueba visual, preguntas frecuentes y contacto directo sin distracciones.</p>
-              <div class="tech"><span>Conversión</span><span>Copywriting</span><span>SEO básico</span><span>Diseño</span></div>
-            </div>
-          </article>
+/* Animaciones, contadores y barras */
+function animateCount(el){
+ var target=Number(el.getAttribute("data-count")),start=null;
+ function frame(ts){if(!start)start=ts;var p=Math.min((ts-start)/1100,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+}
+if("IntersectionObserver" in window){
+ var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+   if(!entry.isIntersecting)return;
+   entry.target.classList.add("visible");
+   $$("[data-count]",entry.target).forEach(animateCount);
+   $$(".bar i",entry.target).forEach(function(bar){bar.style.width=bar.getAttribute("data-level")+"%"});
+   observer.unobserve(entry.target);
+  });
+ },{threshold:.12});
+ $$(".reveal").forEach(function(el){observer.observe(el)});
+}else{
+ $$(".reveal").forEach(function(el){el.classList.add("visible")});
+ $$("[data-count]").forEach(function(el){el.textContent=el.getAttribute("data-count")});
+ $$(".bar i").forEach(function(bar){bar.style.width=bar.getAttribute("data-level")+"%"});
+}
 
-          <article class="card project reveal" data-category="software automatizacion">
-            <div class="thumb thumb-app"><span class="thumb-art" aria-hidden="true">📦</span><span class="tag">Aplicación</span></div>
-            <div class="project-body">
-              <h3>Gestión de pedidos</h3>
-              <p>Aplicación conceptual para registrar pedidos, estados, entregas e inventario, diseñada para equipos pequeños que necesitan orden sin complejidad.</p>
-              <div class="tech"><span>App web</span><span>Inventario</span><span>Pedidos</span><span>Equipo</span></div>
-            </div>
-          </article>
-        </div>
-        <p class="note">Nota: las tarjetas describen capacidades y conceptos demostrativos; no incluyen datos de clientes ni información privada.</p>
-      </div>
-    </section>
+/* Filtros + buscador */
+var activeFilter="todos",searchTerm="";
+function applyProjects(){
+ var visible=0;
+ $$(".project").forEach(function(project){
+  var cats=(project.getAttribute("data-category")||"").split(" ");
+  var matchesFilter=activeFilter==="todos"||cats.indexOf(activeFilter)!==-1;
+  var matchesSearch=!searchTerm||(project.getAttribute("data-search")||"").indexOf(searchTerm)!==-1;
+  var show=matchesFilter&&matchesSearch;
+  project.hidden=!show;
+  if(show){visible++;project.classList.add("visible")}
+ });
+ $("#projectEmpty").classList.toggle("show",visible===0);
+ $("#projectCount").textContent=visible===1?"1 proyecto visible.":visible+" proyectos visibles.";
+}
+$$(".filter[data-filter]").forEach(function(button){
+ button.addEventListener("click",function(){
+  activeFilter=button.getAttribute("data-filter");
+  $$(".filter[data-filter]").forEach(function(item){
+   var active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));
+  });
+  applyProjects();
+ });
+});
+$("#projectSearchForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ searchTerm=$("#projectSearch").value.trim().toLowerCase();
+ applyProjects();
+ document.getElementById("proyectos").scrollIntoView({behavior:"smooth"});
+ toast(searchTerm?"Buscando: "+searchTerm:"Mostrando todos los proyectos");
+});
+$("#projectSearch").addEventListener("input",function(e){searchTerm=e.target.value.trim().toLowerCase();applyProjects()});
+$("#clearSearch").addEventListener("click",function(){
+ searchTerm="";$("#projectSearch").value="";activeFilter="todos";
+ $$(".filter[data-filter]").forEach(function(item){var active=item.getAttribute("data-filter")==="todos";item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});
+ applyProjects();
+});
+applyProjects();
 
-    <section id="habilidades">
-      <div class="wrap skills-layout">
-        <div class="section-head reveal" style="margin-bottom:0">
-          <span class="kicker">Habilidades</span>
-          <h2>Ventas con mentalidad de producto</h2>
-          <p>
-            Mi fortaleza principal está en unir la parte comercial con la técnica: entiendo qué necesita el cliente,
-            lo traduzco a una página, aplicación o proceso, y lo dejo funcionando de forma clara.
-            Los videojuegos y emuladores forman parte de mi experiencia secundaria.
-          </p>
-          <div class="pill-cloud" aria-label="Herramientas y capacidades">
-            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Diseño responsive</span>
-            <span>Aplicaciones web</span><span>Android</span><span>Automatización</span><span>Copywriting</span>
-            <span>Atención al cliente</span><span>Traducción ES–EN B1</span><span>Videojuegos</span>
-          </div>
-        </div>
+/* CV generado en el navegador */
+$("#cvBtn").addEventListener("click",function(){
+ var cv=[
+ "RAFAEL MONTERO FONSECA","Ventas + Desarrollo de Software","La Habana, Cuba · Trabajo remoto","WhatsApp/SMS: +53 51896414","Correo: rafarosev@gmail.com","",
+ "PROPUESTA PRINCIPAL","Ventas y software para llevar negocios al siguiente nivel: páginas web atractivas, aplicaciones, automatización, búsqueda/organización/seguimiento de clientes, organización de procesos, contenido y traducción español–inglés.","",
+ "SERVICIOS","- Páginas web y tiendas en línea","- Aplicaciones y dashboards","- Automatización y procesos","- Clientes, ventas y seguimiento","- Contenido comercial y copywriting","- Traducción ES–EN (nivel B1)","",
+ "PROYECTOS","- Portafolio: https://rafemto.github.io/rafael-portfolio/","- Tienda VESTIA: https://rafemto.github.io/tienda-ropa/","- Dashboard de ventas: https://rafemto.github.io/sales-automation-dashboard/","- Twilight-emu: https://rafemto.github.io/Twilight-emu/","",
+ "HABILIDAD SECUNDARIA","Desarrollo de videojuegos y emuladores."
+ ].join("\n");
+ var blob=new Blob([cv],{type:"text/plain;charset=utf-8"});
+ var url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="Rafael-Montero-Fonseca-CV.txt";document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url)},1000);
+ toast("CV descargado");
+});
 
-        <div class="skill-list reveal" aria-label="Nivel orientativo de habilidades">
-          <div class="skill"><div class="skill-top"><span>Ventas y atención al cliente</span><span>Principal</span></div><div class="bar"><i data-level="92"></i></div></div>
-          <div class="skill"><div class="skill-top"><span>Desarrollo web</span><span>Principal</span></div><div class="bar"><i data-level="88"></i></div></div>
-          <div class="skill"><div class="skill-top"><span>Aplicaciones y paneles</span><span>Avanzado</span></div><div class="bar"><i data-level="84"></i></div></div>
-          <div class="skill"><div class="skill-top"><span>Automatización y procesos</span><span>Avanzado</span></div><div class="bar"><i data-level="86"></i></div></div>
-          <div class="skill"><div class="skill-top"><span>Contenido comercial</span><span>Avanzado</span></div><div class="bar"><i data-level="85"></i></div></div>
-          <div class="skill"><div class="skill-top"><span>Inglés ES–EN</span><span>B1</span></div><div class="bar"><i data-level="62"></i></div></div>
-          <div class="skill"><div class="skill-top"><span>Videojuegos y emuladores</span><span>Secundario</span></div><div class="bar"><i data-level="76"></i></div></div>
-        </div>
-      </div>
-    </section>
+/* Copiar correo y volver arriba */
+$("#copyEmailBtn").addEventListener("click",function(){
+ var email="rafarosev@gmail.com";
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(email).then(function(){toast("Correo copiado: "+email)},function(){window.location.href="mailto:"+email});
+ }else{window.location.href="mailto:"+email}
+});
+$("#topBtn").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
 
-    <section id="proceso">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">Proceso</span>
-          <h2>Claro desde el primer mensaje</h2>
-          <p>Sin humo: primero entendemos el problema, después construimos lo necesario y lo dejamos listo para usar.</p>
-        </div>
-        <div class="grid process">
-          <article class="card step reveal"><span class="step-num">01</span><div class="icon" aria-hidden="true">💬</div><h3>Escuchar y definir</h3><p>Qué vendes, a quién, qué te frena hoy y qué resultado necesitas.</p></article>
-          <article class="card step reveal"><span class="step-num">02</span><div class="icon" aria-hidden="true">🧭</div><h3>Proponer el camino</h3><p>Alcance, prioridades y una solución sencilla antes de complicar nada.</p></article>
-          <article class="card step reveal"><span class="step-num">03</span><div class="icon" aria-hidden="true">🛠️</div><h3>Construir y revisar</h3><p>Desarrollo por partes, con revisiones visibles y ajustes según tu negocio.</p></article>
-          <article class="card step reveal"><span class="step-num">04</span><div class="icon" aria-hidden="true">🚀</div><h3>Lanzar y mejorar</h3><p>Entrega, explicación de uso y mejoras basadas en clientes reales.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contacto">
-      <div class="wrap">
-        <div class="contact-box reveal">
-          <div class="contact-copy">
-            <span class="kicker">Contacto</span>
-            <h2>Cuéntame qué quieres vender o mejorar</h2>
-            <p>Este formulario es una demostración local: valida los campos en tu navegador, pero no envía ni guarda datos reales.</p>
-            <ul class="contact-points">
-              <li><span aria-hidden="true">📍</span><div><b>La Habana, Cuba</b><span>Trabajo remoto para clientes de cualquier lugar.</span></div></li>
-              <li><span aria-hidden="true">💼</span><div><b>Ventas + software</b><span>Webs, apps, automatización, clientes, procesos y contenido.</span></div></li>
-              <li><span aria-hidden="true">🌎</span><div><b>Español e inglés B1</b><span>Comunicación y traducción ES–EN para trabajo comercial.</span></div></li>
-            </ul>
-          </div>
-
-          <form id="demoForm" novalidate>
-            <div class="form-grid">
-              <div>
-                <label for="nombre">Nombre</label>
-                <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>
-              </div>
-              <div>
-                <label for="correo">Correo</label>
-                <input id="correo" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" required>
-              </div>
-              <div class="full">
-                <label for="servicio">Servicio que necesitas</label>
-                <select id="servicio" name="servicio" required>
-                  <option value="">Selecciona una opción…</option>
-                  <option>Página web o tienda</option>
-                  <option>Aplicación o dashboard</option>
-                  <option>Automatización y procesos</option>
-                  <option>Clientes y ventas</option>
-                  <option>Contenido o traducción ES–EN</option>
-                  <option>Otro proyecto</option>
-                </select>
-              </div>
-              <div class="full">
-                <label for="mensaje">Mensaje</label>
-                <textarea id="mensaje" name="mensaje" placeholder="Describe tu negocio, qué necesitas y qué resultado buscas…" required></textarea>
-              </div>
-            </div>
-            <p class="form-note">🔒 Demostración local: al pulsar el botón no se envía información a ningún servidor.</p>
-            <button class="btn btn-primary" type="submit" style="width:100%">Probar formulario demo →</button>
-            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-row">
-      <span>© <span id="year"></span> Rafael Montero Fonseca · Ventas + Software · La Habana, remoto.</span>
-      <a class="to-top" href="#inicio">Volver arriba ↑</a>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      "use strict";
-
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      /* Menú móvil */
-      var menuBtn = document.getElementById("menuBtn");
-      var menu = document.getElementById("menu");
-      menuBtn.addEventListener("click", function () {
-        var open = menu.classList.toggle("open");
-        menuBtn.setAttribute("aria-expanded", String(open));
-      });
-      menu.addEventListener("click", function (event) {
-        if (event.target.closest("a")) {
-          menu.classList.remove("open");
-          menuBtn.setAttribute("aria-expanded", "false");
-        }
-      });
-
-      /* Animación al entrar en pantalla + contadores + barras */
-      function animateCount(el) {
-        var target = Number(el.getAttribute("data-count"));
-        var start = null;
-        function frame(ts) {
-          if (!start) start = ts;
-          var progress = Math.min((ts - start) / 1100, 1);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3)));
-          if (progress < 1) requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
-      }
-
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("visible");
-          entry.target.querySelectorAll("[data-count]").forEach(animateCount);
-          entry.target.querySelectorAll(".bar i").forEach(function (bar) {
-            bar.style.width = bar.getAttribute("data-level") + "%";
-          });
-          observer.unobserve(entry.target);
-        });
-      }, { threshold: 0.14 });
-
-      document.querySelectorAll(".reveal").forEach(function (el) { observer.observe(el); });
-
-      /* Filtros de proyectos */
-      var filters = document.querySelectorAll(".filter");
-      var projects = document.querySelectorAll(".project");
-      filters.forEach(function (button) {
-        button.addEventListener("click", function () {
-          var selected = button.getAttribute("data-filter");
-          filters.forEach(function (item) {
-            var active = item === button;
-            item.classList.toggle("active", active);
-            item.setAttribute("aria-pressed", String(active));
-          });
-          projects.forEach(function (project) {
-            var categories = (project.getAttribute("data-category") || "").split(" ");
-            var show = selected === "todos" || categories.indexOf(selected) !== -1;
-            project.hidden = !show;
-            if (show) {
-              project.classList.remove("visible");
-              requestAnimationFrame(function () {
-                requestAnimationFrame(function () { project.classList.add("visible"); });
-              });
-            }
-          });
-        });
-      });
-
-      /* Formulario demo local: no envía ni guarda datos */
-      var form = document.getElementById("demoForm");
-      var status = document.getElementById("formStatus");
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        var nombre = document.getElementById("nombre").value.trim();
-        var correo = document.getElementById("correo").value.trim();
-        var servicio = document.getElementById("servicio").value;
-        var mensaje = document.getElementById("mensaje").value.trim();
-        var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
-
-        status.className = "form-status";
-        if (!nombre || !emailOk || !servicio || mensaje.length < 10) {
-          status.classList.add("error");
-          status.textContent = "Revisa el formulario: completa tu nombre, un correo válido, el servicio y un mensaje de al menos 10 caracteres.";
-          return;
-        }
-
-        status.classList.add("ok");
-        status.textContent = "✅ Demo correcta, " + nombre + ". Tu solicitud de «" + servicio + "» se validó solo en este navegador; no se envió ni se guardó ningún dato.";
-        form.reset();
-      });
-    })();
-  </script>
+/* Formulario real por WhatsApp/correo */
+var form=$("#contactForm"),status=$("#formStatus"),channel="whatsapp";
+$$("button[data-channel]",form).forEach(function(btn){btn.addEventListener("click",function(){channel=btn.getAttribute("data-channel")})});
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+ var nombre=$("#nombre").value.trim(),correo=$("#correo").value.trim(),servicio=$("#servicio").value,mensaje=$("#mensaje").value.trim();
+ var emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
+ status.className="form-status";
+ if(!nombre||!emailOk||!servicio||mensaje.length<10){
+  status.classList.add("error");
+  status.textContent="Revisa el formulario: completa tu nombre, un correo válido, el servicio y un mensaje de al menos 10 caracteres.";
+  return;
+ }
+ var text="Hola Rafael, soy "+nombre+".\nServicio: "+servicio+"\nCorreo: "+correo+"\n\n"+mensaje;
+ status.classList.add("ok");
+ if(channel==="email"){
+  status.textContent="Abriendo tu correo con el mensaje listo para enviar.";
+  window.location.href="mailto:rafarosev@gmail.com?subject="+encodeURIComponent("Proyecto: "+servicio)+"&body="+encodeURIComponent(text);
+ }else{
+  status.textContent="Abriendo WhatsApp con el mensaje listo para enviar.";
+  window.open("https://wa.me/51896414?text="+encodeURIComponent(text),"_blank","noopener");
+ }
+});
+})();
+</script>
 </body>
 </html>
