@@ -24,7 +24,7 @@ header{position:sticky;top:0;z-index:60;backdrop-filter:blur(18px);background:va
 .links{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:650;font-size:.95rem}
 .links a{padding:10px 12px;border-radius:999px;white-space:nowrap}.links a:hover,.links a:focus-visible{color:var(--text);background:var(--panel)}
 .nav-cta{color:#16100a!important;background:linear-gradient(135deg,var(--amber),var(--orange));box-shadow:0 12px 28px rgba(255,122,26,.28)}
-.icon-btn,.menu-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;min-height:44px;padding:9px 13px;font-weight:800}
+.lang-select{width:auto;min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 10px;font-weight:850}.lang-select option{color:#102033}.icon-btn,.menu-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;min-height:44px;padding:9px 13px;font-weight:800}
 .menu-btn{display:none}
 .hero{padding:clamp(44px,8vw,88px) 0 clamp(42px,7vw,72px)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,54px);align-items:center}
@@ -120,9 +120,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted)}.
  .window-bar span:nth-child(2){display:none}.search-demo input{font-size:.95rem}.search-demo button{padding-inline:12px}
  .thumb{min-height:160px}.footer-row{align-items:flex-start;flex-direction:column}
 }
-@media(max-width:430px){
+@media(max-width:430px){.nav{gap:8px}.nav-tools{gap:6px}.lang-select{padding-inline:6px}.icon-btn{font-size:.82rem}
  .wrap{padding-inline:16px}.brand{gap:9px}.mark{width:38px;height:38px;flex-basis:38px}.brand span:last-child{max-width:112px;font-size:.95rem}
- .icon-btn,.menu-btn{padding-inline:10px}.actions{grid-template-columns:minmax(0,1fr)}.hero-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chip{text-align:center}
+ .lang-select{width:auto;min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 10px;font-weight:850}.lang-select option{color:#102033}.icon-btn,.menu-btn{padding-inline:10px}.actions{grid-template-columns:minmax(0,1fr)}.hero-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chip{text-align:center}
  .mini-grid{grid-template-columns:minmax(0,1fr)}.mini-card{min-height:0}.filters{grid-template-columns:minmax(0,1fr)}.filter:first-child{grid-column:auto}
  h1{font-size:2.55rem}.card{padding:23px}.stat{padding:19px}
 }
@@ -142,6 +142,7 @@ img,svg,canvas,table{max-width:100%}
  <div class="wrap nav">
   <a class="brand" href="#inicio" aria-label="Rafael Montero Fonseca, inicio"><span class="mark" aria-hidden="true">R</span><span>Rafael Montero<small>Ventas + Software</small></span></a>
   <div class="nav-tools">
+   <select class="lang-select" id="langSelect" aria-label="Language / Idioma"><option value="es">ES</option><option value="en">EN</option></select>
    <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema claro u oscuro" aria-pressed="false">☀️ Tema</button>
    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">☰ Menú</button>
   </div>
@@ -471,39 +472,81 @@ form.addEventListener("submit",function(e){
   window.open("https://wa.me/51896414?text="+encodeURIComponent(text),"_blank","noopener");
  }
 });
+
+/* Idioma automático ES/EN + selector siempre arriba */
+var translations={
+"☀️ Tema":"☀️ Theme","🌙 Tema":"🌙 Theme","☰ Menú":"☰ Menu","Servicios":"Services","Proyectos":"Projects","Habilidades":"Skills","Proceso":"Process","Hablemos":"Let's talk",
+"La Habana · Trabajo remoto":"Havana · Remote work","Vendo mejor.":"I sell better.","Construyo software que ayuda a vender.":"I build software that helps you sell.",
+"Soy":"I am",". Mi propuesta principal combina":". My main offer combines","ventas + desarrollo de software":"sales + software development",
+"para llevar negocios al siguiente nivel: páginas web atractivas, aplicaciones, automatización, organización de clientes y procesos, contenido y traducción español–inglés.":"to take businesses to the next level: attractive websites, applications, automation, client and process organization, content, and Spanish–English translation.",
+"Ver proyectos →":"View projects →","Explorar servicios":"Explore services","⬇ Descargar CV":"⬇ Download CV","🌐 Páginas web":"🌐 Websites","📱 Aplicaciones":"📱 Applications","⚙️ Automatización":"⚙️ Automation","🤝 Clientes y procesos":"🤝 Clients & processes","🌎 ES–EN · B1":"🌎 ES–EN · B1",
+"negocio · panel de proyectos":"business · project panel","● en línea":"● online","Buscar":"Search","Tienda en línea":"Online store","Catálogo, filtros, favoritos y carrito funcional.":"Catalog, filters, favorites, and a working cart.","Abrir tienda →":"Open store →",
+"Panel de ventas":"Sales dashboard","Pedidos, clientes, gráficos y automatizaciones.":"Orders, clients, charts, and automations.","Abrir dashboard →":"Open dashboard →","Automatización":"Automation","Menos tareas repetidas, más tiempo para vender.":"Fewer repetitive tasks, more time to sell.","Pedir este servicio →":"Request this service →",
+"Contenido que convierte":"Content that converts","Textos directos, anuncios y traducción ES–EN.":"Direct copy, ads, and Spanish–English translation.","Ventas + Software":"Sales + Software","Una sola persona, visión completa":"One person, complete vision",
+"áreas de servicio combinadas":"combined service areas","idiomas: español e inglés B1":"languages: Spanish and English B1","enfoque remoto y comunicación clara":"remote focus and clear communication","objetivo: vender y funcionar mejor":"goal: sell and operate better",
+"Lo que puedo construir y mejorar para tu negocio":"What I can build and improve for your business","Cada página, aplicación o proceso debe ayudarte a conseguir clientes, atenderlos mejor y trabajar con menos desorden. Toca un servicio y el formulario queda listo.":"Every website, application, or process should help you win clients, serve them better, and work with less disorder. Tap a service and the form is ready.",
+"Páginas web que venden":"Websites that sell","Sitios rápidos, claros y adaptados al móvil para convertir visitas en contactos o pedidos.":"Fast, clear, mobile-ready sites that turn visits into contacts or orders.","Landing pages y sitios corporativos":"Landing pages and business sites","Catálogos y tiendas":"Catalogs and stores","Diseño responsive":"Responsive design","Quiero este servicio →":"I want this service →",
+"Aplicaciones útiles":"Useful applications","Herramientas web y móviles para resolver tareas reales sin pantallas innecesarias.":"Web and mobile tools that solve real tasks without unnecessary screens.","Gestión de pedidos e inventario":"Order and inventory management","Paneles administrativos":"Admin panels","Prototipos funcionales":"Working prototypes",
+"Conecto pasos repetitivos para reducir errores y responder más rápido.":"I connect repetitive steps to reduce errors and respond faster.","Flujos de trabajo":"Workflows","Reportes y alertas":"Reports and alerts","Organización de información":"Information organization",
+"Clientes y procesos":"Clients and processes","Ordeno captación, seguimiento y atención para no perder oportunidades.":"I organize acquisition, follow-up, and support so opportunities are not lost.","Embudo de ventas sencillo":"Simple sales funnel","Seguimiento de clientes":"Client follow-up","Procesos claros":"Clear processes",
+"Contenido y anuncios":"Content and ads","Textos directos para explicar el valor de tu producto sin rodeos.":"Direct copy that explains your product's value without fluff.","Descripciones de productos":"Product descriptions","Publicaciones comerciales":"Commercial posts","Mejora de textos":"Copy improvement",
+"Traducción ES–EN":"ES–EN translation","Traducción español–inglés con nivel B1 y sentido comercial.":"Spanish–English translation at B1 level with commercial sense.","Páginas y fichas":"Pages and listings","Mensajes comerciales":"Commercial messages","Contenido para redes":"Social content",
+"Ideas convertidas en productos":"Ideas turned into products","Filtra, busca y abre los proyectos reales publicados. Sin datos de clientes ni información privada.":"Filter, search, and open real published projects. No client data or private information.","Todos":"All","Web y tiendas":"Web & stores","Software":"Software","Videojuegos":"Video games",
+"Tienda de ropa VESTIA":"VESTIA clothing store","Catálogo con búsqueda, filtros, favoritos, carrito y checkout funcional desde el móvil.":"Catalog with search, filters, favorites, cart, and mobile checkout.","Carrito":"Cart","Abrir proyecto →":"Open project →","Ver código":"View code",
+"Dashboard de ventas":"Sales dashboard","Panel con KPIs, gráficos, pedidos, clientes, filtros, exportación CSV y automatizaciones.":"Panel with KPIs, charts, orders, clients, filters, CSV export, and automations.","Datos":"Data","Reportes":"Reports",
+"Emulador 32-bit":"32-bit emulator","Proyecto de emulación con interfaz azul, enfocado en rendimiento y experiencia móvil.":"Emulation project with a blue interface, focused on performance and mobile experience.","Rendimiento":"Performance","Pruebas":"Testing",
+"Automatización comercial":"Commercial automation","Flujos para organizar publicaciones, pedidos y seguimiento de clientes con menos trabajo manual.":"Workflows to organize posts, orders, and client follow-up with less manual work.","Flujos":"Workflows","Procesos":"Processes","Clientes":"Clients","Productividad":"Productivity","Quiero algo así →":"I want something like this →","Hablar del proyecto":"Discuss the project",
+"Landing para servicios":"Service landing page","Página de captación con propuesta de valor, beneficios, preguntas frecuentes y contacto directo.":"Lead page with value proposition, benefits, FAQs, and direct contact.","Conversión":"Conversion","SEO básico":"Basic SEO","Diseño":"Design",
+"Gestión de pedidos":"Order management","Aplicación para registrar pedidos, estados, entregas e inventario en equipos pequeños.":"Application to track orders, statuses, deliveries, and inventory for small teams.","App web":"Web app","Inventario":"Inventory","Pedidos":"Orders","Equipo":"Team",
+"No encontré proyectos con ese criterio.":"No projects match that criterion.","Ver todos":"View all",
+"Ventas con mentalidad de producto":"Sales with a product mindset","Uno la parte comercial con la técnica: entiendo qué necesita el cliente, lo traduzco a una página, aplicación o proceso, y lo dejo funcionando. Toca una habilidad para pedir un proyecto relacionado.":"I combine commercial and technical work: I understand what the client needs, turn it into a website, application, or process, and leave it working. Tap a skill to request a related project.",
+"Aplicaciones web":"Web applications","Atención al cliente":"Customer support","Traducción ES–EN B1":"ES–EN translation B1",
+"Ventas y atención al cliente":"Sales and customer support","Principal":"Main","Desarrollo web":"Web development","Aplicaciones y paneles":"Applications and panels","Avanzado":"Advanced","Automatización y procesos":"Automation and processes","Contenido comercial":"Commercial content","Inglés ES–EN":"ES–EN English","Videojuegos y emuladores":"Video games and emulators","Secundario":"Secondary",
+"Claro desde el primer mensaje":"Clear from the first message","Primero entendemos el problema, después construimos lo necesario y lo dejamos listo para usar.":"First we understand the problem, then we build what is needed and leave it ready to use.",
+"Escuchar y definir":"Listen and define","Qué vendes, a quién, qué te frena hoy y qué resultado necesitas.":"What you sell, to whom, what is blocking you, and what result you need.",
+"Proponer el camino":"Propose the path","Alcance, prioridades y una solución sencilla antes de complicar nada.":"Scope, priorities, and a simple solution before overcomplicating anything.",
+"Construir y revisar":"Build and review","Desarrollo por partes, con revisiones visibles y ajustes según tu negocio.":"Development in stages, with visible reviews and adjustments for your business.",
+"Lanzar y mejorar":"Launch and improve","Entrega, explicación de uso y mejoras basadas en clientes reales.":"Delivery, usage walkthrough, and improvements based on real clients.",
+"Empezar mi proyecto →":"Start my project →","Copiar correo":"Copy email",
+"Contacto":"Contact","Cuéntame qué quieres vender o mejorar":"Tell me what you want to sell or improve","Completa el formulario y envíalo por WhatsApp o correo. Se abre tu aplicación con el mensaje ya escrito; aquí no se guarda ningún dato.":"Complete the form and send it by WhatsApp or email. Your app opens with the message ready; no data is stored here.",
+"La Habana, Cuba":"Havana, Cuba","Trabajo remoto para clientes de cualquier lugar.":"Remote work for clients anywhere.","Ventas + software":"Sales + software","Webs, apps, automatización, clientes, procesos y contenido.":"Websites, apps, automation, clients, processes, and content.","Español e inglés B1":"Spanish and English B1","Comunicación y traducción ES–EN comercial.":"Commercial ES–EN communication and translation.",
+"💬 WhatsApp directo":"💬 Direct WhatsApp","✉️ Escribir correo":"✉️ Write email","📩 Enviar SMS":"📩 Send SMS","Nombre":"Name","Correo":"Email","Servicio que necesitas":"Service you need","Selecciona una opción…":"Select an option…","Página web o tienda":"Website or store","Aplicación o dashboard":"Application or dashboard","Otro proyecto":"Other project","Mensaje":"Message",
+"🔒 Sin servidor intermedio: el mensaje se prepara en tu navegador y se abre en WhatsApp o en tu correo.":"🔒 No middleman server: the message is prepared in your browser and opens in WhatsApp or your email.","Enviar por WhatsApp →":"Send by WhatsApp →","Enviar por correo →":"Send by email →",
+"Volver arriba ↑":"Back to top ↑"
+};
+var placeholders={"Buscar tienda, dashboard, emulador…":"Search store, dashboard, emulator…","Tu nombre":"Your name","tu@correo.com":"you@email.com","Describe tu negocio, qué necesitas y qué resultado buscas…":"Describe your business, what you need, and the result you want…"};
+var originalText=new WeakMap(),originalPlaceholder=new WeakMap();
+function translateNode(node,lang){
+ if(node.nodeType===3){
+  if(!originalText.has(node))originalText.set(node,node.nodeValue);
+  var original=originalText.get(node),trimmed=original.trim();
+  if(lang==="en"&&translations[trimmed])node.nodeValue=original.replace(trimmed,translations[trimmed]);
+  else node.nodeValue=original;
+  return;
+ }
+ if(node.nodeType!==1||node.tagName==="SCRIPT"||node.tagName==="STYLE")return;
+ if(node.placeholder!==undefined&&node.placeholder){
+  if(!originalPlaceholder.has(node))originalPlaceholder.set(node,node.placeholder);
+  var ph=originalPlaceholder.get(node);node.placeholder=lang==="en"?(placeholders[ph]||ph):ph;
+ }
+ Array.prototype.slice.call(node.childNodes).forEach(function(child){translateNode(child,lang)});
+}
+var langSelect=$("#langSelect");
+function setLanguage(lang){
+ lang=lang==="en"?"en":"es";
+ document.documentElement.lang=lang;
+ langSelect.value=lang;
+ translateNode(document.body,lang);
+ document.title=lang==="en"?"Rafael Montero Fonseca — Sales + Software":"Rafael Montero Fonseca — Ventas + Software";
+ try{localStorage.setItem("rafael-language",lang)}catch(e){}
+}
+var savedLanguage=null;try{savedLanguage=localStorage.getItem("rafael-language")}catch(e){}
+var autoLanguage=savedLanguage||((navigator.language||"es").toLowerCase().indexOf("en")===0?"en":"es");
+setLanguage(autoLanguage);
+langSelect.addEventListener("change",function(){setLanguage(langSelect.value);toast(langSelect.value==="en"?"Language: English":"Idioma: español")});
+
 })();
 </script>
 
-<script id="lang-switch-script">
-(function(){
- const KEY="portfolio-lang";
- const DICT={"Tienda de ropa": "Clothing store", "Enviar a": "Deliver to", "Tu ciudad": "Your city", "Buscar camisetas, vestidos, chaquetas…": "Search tees, dresses, jackets…", "Tus": "Your", "Favoritos": "Favorites", "Carrito": "Cart", "Nueva temporada,": "New season,", "precios que sí": "prices you can", "se pueden pagar": "actually afford", "Camisetas, sudaderas, pantalones, vestidos y chaquetas para todos los días. Filtra por talla y precio, guarda tus favoritos y arma el carrito en minutos.": "Tees, hoodies, pants, dresses and jackets for every day. Filter by size and price, save favorites and build your cart in minutes.", "Ver ofertas de hoy": "See today's deals", "Envío gratis desde": "Free shipping from", "Devolución en 30 días": "30-day returns", "Hasta": "Up to", "esta semana": "this week", "Oferta del día": "Deal of the day", "en chaquetas": "on jackets", "Precios rebajados solo hasta agotar existencias.": "Reduced prices while stock lasts.", "Ver chaquetas": "See jackets", "Envío gratis": "Free shipping", "desde $35 de compra": "on orders over $35", "El carrito te avisa cuánto te falta para el envío gratis.": "Your cart shows how much is left for free shipping.", "Revisar mi carrito": "Review my cart", "Lo más vendido": "Best sellers", "promedio de la tienda": "store average", "Ordena por valoración y mira primero lo que mejor sale.": "Sort by rating and see the best first.", "Ver mejor valorados": "See top rated", "Todas las tallas": "All sizes", "en casi todo": "in almost everything", "Filtra por tu talla y olvídate de ver lo que no te queda.": "Filter by your size and skip what doesn't fit.", "Filtrar por talla": "Filter by size", "Filtrar resultados": "Filter results", "Categoría": "Category", "Talla": "Size", "Precio máximo": "Max price", "Extras": "Extras", "Solo ofertas": "Deals only", "Solo mis favoritos": "My favorites only", "Valoración": "Rating", "o más": "or more", "Limpiar todos los filtros": "Clear all filters", "Filtros": "Filters", "Ordenar por:": "Sort by:", "Destacados": "Featured", "Precio: de menor a mayor": "Price: low to high", "Precio: de mayor a menor": "Price: high to low", "Mejor valorados": "Top rated", "Mayor descuento": "Biggest discount", "Nombre": "Name", "No encontramos prendas con esos filtros": "No items match those filters", "Prueba con otra talla, sube el precio máximo o limpia la búsqueda.": "Try another size, raise the max price or clear the search.", "Limpiar filtros": "Clear filters", "Volver arriba": "Back to top", "Ropa cómoda para todos los días, con tallas reales y precios claros. Tu carrito y tus favoritos se guardan en este navegador.": "Comfortable everyday clothing, real sizes and clear prices. Your cart and favorites are saved in this browser.", "Comprar": "Shop", "Ayuda": "Help", "Envíos y entrega": "Shipping & delivery", "Devoluciones": "Returns", "Guía de tallas": "Size guide", "Tu cuenta": "Your account", "Mis favoritos": "My favorites", "Mi carrito": "My cart", "Privacidad": "Privacy", "tienda de ropa. Precios en USD. El pago de esta página es una demostración: no se cobra nada.": "clothing store. Prices in USD. Checkout on this page is a demo: nothing is charged.", "Tu carrito": "Your cart", "Proceder al pago": "Proceed to checkout", "Confirmar pedido": "Confirm order", "Todo": "All", "Camisetas": "T-shirts", "Sudaderas": "Hoodies & sweaters", "Pantalones": "Pants", "Vestidos": "Dresses", "Chaquetas": "Jackets", "Más vendido": "Best seller", "Nuevo": "New", "Añadir al carrito": "Add to cart", "Comprar ya": "Buy now", "prendas": "items", "prenda": "item", "en la tienda": "in the store", "Sin resultados": "No results", "Envío GRATIS": "FREE shipping", "Envío gratis desde $35": "Free shipping over $35", "Camiseta básica de algodón orgánico": "Organic cotton basic tee", "Camiseta gráfica atardecer retro": "Retro sunset graphic tee", "Polo piqué clásico manga corta": "Classic short-sleeve piqué polo", "Sudadera con capucha y bolsillo": "Hoodie with pocket", "Sudadera cuello redondo oversize": "Oversize crewneck sweatshirt", "Suéter de punto trenzado": "Cable-knit sweater", "Jean slim fit lavado oscuro": "Slim-fit dark-wash jeans", "Pantalón chino de vestir": "Dress chino pants", "Short de mezclilla tiro alto": "High-rise denim shorts", "Vestido floral midi de verano": "Summer floral midi dress", "Vestido negro elegante de noche": "Elegant black evening dress", "Vestido camisero a rayas": "Striped shirt dress", "Chaqueta de mezclilla clásica": "Classic denim jacket", "Chaqueta impermeable con capucha": "Waterproof hooded jacket", "Abrigo largo de paño": "Long wool coat", "Falda plisada satinada": "Satin pleated skirt", "Camiseta sin mangas deportiva": "Sport tank top", "Pantalón deportivo jogger": "Sport jogger pants", "Ventas + Software": "Sales + Software", "Ventas y software": "Sales and software", "Servicios": "Services", "Proyectos": "Projects", "Proceso": "Process", "Contacto": "Contact", "Habilidades": "Skills", "Inicio": "Home", "Ver proyectos": "View projects", "Hablemos": "Let's talk", "Automatización": "Automation", "Aplicaciones": "Apps", "Clientes": "Clients", "Procesos": "Processes", "Contenido": "Content", "Traducción": "Translation", "Pedidos": "Orders", "Ventas": "Sales", "Ingresos": "Revenue", "Resumen": "Summary", "Exportar": "Export", "Buscar": "Search", "Estado": "Status", "Canal": "Channel", "Fecha": "Date", "Cliente": "Customer", "Total": "Total", "Tema": "Theme", "Claro": "Light", "Oscuro": "Dark", "Automatizaciones": "Automations", "Datos ficticios": "Sample data", "demostración": "demo"};
- const saved=localStorage.getItem(KEY);
- const nav=(navigator.language||'es').toLowerCase();
- const lang=saved||(nav.startsWith('en')?'en':'es');
- document.documentElement.lang=lang;
- function addSelector(){
-   if(document.querySelector('.lang-switch'))return;
-   const host=document.querySelector('.head-actions,.nav-tools,.top-actions,header .wrap,header')||document.body;
-   const w=document.createElement('label');w.className='lang-switch';
-   w.innerHTML='<span>🌐</span><select aria-label="Language / Idioma"><option value="es">Español</option><option value="en">English</option></select>';
-   const sel=w.querySelector('select');sel.value=lang;
-   sel.addEventListener('change',()=>{localStorage.setItem(KEY,sel.value);location.reload();});
-   host.appendChild(w);
- }
- function translate(){
-   if(lang!=='en')return;
-   const pairs=Object.entries(DICT).sort((a,b)=>b[0].length-a[0].length);
-   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-   nodes.forEach(n=>{let t=n.nodeValue;pairs.forEach(([es,en])=>{if(t.includes(es))t=t.split(es).join(en);});if(t!==n.nodeValue)n.nodeValue=t;});
-   document.querySelectorAll('[placeholder]').forEach(el=>{pairs.forEach(([es,en])=>{el.placeholder=el.placeholder.split(es).join(en);});});
-   document.title=document.title.split('Tienda de ropa').join('Clothing store').split('Ventas + Software').join('Sales + Software');
- }
- function run(){addSelector();translate();}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
- let timer;new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(translate,120);}).observe(document.documentElement,{childList:true,subtree:true});
-})();
-</script>
 </body>
 </html>
